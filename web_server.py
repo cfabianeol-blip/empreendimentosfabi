@@ -23,6 +23,7 @@ from app import perguntar_gemini
 ROOT = Path(__file__).resolve().parent
 PAGE = ROOT / "web" / "index.html"
 LOGO_FILE = ROOT / "web" / "logo.jpg"
+TORORO_FILE = ROOT / "web" / "tororo.jpg"
 DATA_FILE = ROOT / "catalog.json"
 USERS_FILE = ROOT / "customers.json"
 DELIVERY_SETTINGS_FILE = ROOT / "delivery_settings.json"
@@ -39,12 +40,12 @@ SESSION_SECONDS = 8 * 60 * 60
 
 def read_catalog():
     if not DATA_FILE.exists():
-        return {"products": [], "whatsapp": "", "instagram": "", "facebook": "", "logo": ""}
+        return {"products": [], "whatsapp": "", "instagram": "https://www.instagram.com/entreafetos20/", "facebook": "", "logo": ""}
     try:
         data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
         return {"products": data.get("products", []), "whatsapp": data.get("whatsapp", ""), "instagram": data.get("instagram", ""), "facebook": data.get("facebook", ""), "logo": data.get("logo", "")}
     except (ValueError, OSError):
-        return {"products": [], "whatsapp": "", "instagram": "", "facebook": "", "logo": ""}
+        return {"products": [], "whatsapp": "", "instagram": "https://www.instagram.com/entreafetos20/", "facebook": "", "logo": ""}
 
 
 def write_catalog(data):
@@ -257,6 +258,14 @@ class Handler(BaseHTTPRequestHandler):
             self.write_response(body)
         elif self.path == "/logo.jpg" and LOGO_FILE.is_file():
             body = LOGO_FILE.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "image/jpeg")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "public, max-age=3600")
+            self.end_headers()
+            self.write_response(body)
+        elif self.path == "/tororo.jpg" and TORORO_FILE.is_file():
+            body = TORORO_FILE.read_bytes()
             self.send_response(200)
             self.send_header("Content-Type", "image/jpeg")
             self.send_header("Content-Length", str(len(body)))
@@ -548,8 +557,8 @@ class Handler(BaseHTTPRequestHandler):
                 product_lines = [f"- {item.get('name', '')}: {item.get('price', 0)} reais; estoque {item.get('stock', 0)}. {item.get('description', '')}" for item in catalog.get("products", [])[:60]]
                 catalog_text = "\n".join(product_lines) if product_lines else "Nenhum sabor foi cadastrado no catálogo ainda."
                 context = (
-                    "Você atende clientes da confeitaria Entre Afetos, cujo lema é 'Onde cada sabor conta uma história'. "
-                    "Responda em português brasileiro, com gentileza, objetividade e linguagem simples. "
+                    "Você é Tororo, assistente virtual que atende clientes da confeitaria Entre Afetos, cujo lema é 'Onde cada sabor conta uma história'. "
+                    "Apresente-se como Tororo quando fizer sentido e responda em português brasileiro, com gentileza, objetividade e linguagem simples. "
                     "Ajude com dúvidas sobre bolos, pedidos e estimativas de orçamento. O catálogo abaixo é a única fonte de sabores, preços e estoque: não invente nem prometa disponibilidade. "
                     "Para itens personalizados, colete detalhes como sabor, tamanho, quantidade de pessoas, data desejada e CEP, mas explique que o preço final depende da confirmação da equipe. "
                     "Não confirme pedidos, pagamentos ou prazos. Se a pessoa trouxer um feedback, agradeça e convide-a a usar o formulário 'Deixe sua opinião'. "

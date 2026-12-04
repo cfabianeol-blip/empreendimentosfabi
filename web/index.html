@@ -31,6 +31,10 @@
     .brandname { font-family: Georgia, serif; font-size: 18px; font-weight: 700; letter-spacing: -.3px; }
     .top-actions { display: flex; align-items: center; gap: 12px; }
     .cart-link { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .social-link { display: inline-flex; align-items: center; gap: 5px; color: var(--berry-dark); text-decoration: none; font-size: 13px; font-weight: 650; }
+    .social-link:hover { text-decoration: underline; }
+    .social-link svg { width: 17px; height: 17px; }
+    .social-link[hidden] { display: none; }
     .button { border: 0; border-radius: 999px; padding: 11px 17px; color: white; background: var(--berry); font-weight: 650; transition: .15s; }
     .button:hover { background: var(--berry-dark); transform: translateY(-1px); }
     .button.secondary { color: var(--berry-dark); background: #f7e9e2; }
@@ -49,6 +53,20 @@
     .section-heading p { margin: 0; color: var(--muted); font-size: 14px; }
     .catalog-count { color: var(--muted); font-size: 13px; white-space: nowrap; }
     .layout { display: grid; grid-template-columns: minmax(0, 1fr) 285px; gap: 25px; align-items: start; padding-bottom: 46px; }
+    .customer-workspace { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 22px; align-items: start; padding-bottom: 46px; }
+    .customer-nav { position: sticky; top: 16px; display: grid; gap: 6px; padding: 15px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 7px 20px #653d2010; }
+    .customer-nav strong { padding: 4px 9px 9px; font-family: Georgia, serif; font-size: 18px; }
+    .customer-nav a { padding: 10px 11px; border-radius: 10px; color: #685650; text-decoration: none; font-size: 13px; }
+    .customer-nav a:hover, .customer-nav a:focus, .customer-nav a[aria-current="page"] { color: var(--berry-dark); background: #f7e9e2; }
+    .customer-pages { min-width: 0; }
+    .customer-page[hidden] { display: none !important; }
+    .customer-page { min-width: 0; padding-bottom: 10px; }
+    .customer-page > .section-heading { margin-top: 0; }
+    .customer-page .layout { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
+    .customer-page .side { position: static; }
+    .customer-page .panel { max-width: 720px; }
+    .tracking-steps { display: grid; gap: 10px; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .customer-page-intro { max-width: 720px; padding: 21px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
     .products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
     .product { overflow: hidden; border: 1px solid var(--line); border-radius: 19px; background: var(--paper); box-shadow: 0 7px 20px #653d2010; }
     .photo { display: grid; width: 100%; aspect-ratio: 1.45; place-items: center; overflow: hidden; color: #b78a7b; background: linear-gradient(140deg, #f5e2d6, #fcf2e9); }
@@ -128,9 +146,32 @@
     .question-accessibility button { min-height: 44px; }
     .voice-note { margin: 8px 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
     .answer { white-space: pre-wrap; line-height: 1.6; }
+    .ai-widget-launcher { position: fixed; z-index: 20; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 10px; padding: 9px 16px 9px 9px; border: 0; border-radius: 999px; color: white; background: var(--berry); box-shadow: 0 8px 28px #382a2740; font-weight: 700; }
+    .ai-widget-launcher:hover { background: var(--berry-dark); transform: translateY(-2px); }
+    .ai-robot-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 50%; background: white; }
+    .ai-robot-icon svg { width: 38px; height: 38px; }
+    .ai-robot-icon img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; object-position: center 32%; }
+    .ai-chat-panel { position: fixed; z-index: 21; right: 24px; bottom: 88px; display: flex; width: min(370px, calc(100vw - 28px)); height: min(520px, calc(100dvh - 120px)); flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); box-shadow: 0 14px 48px #382a2740; }
+    .ai-chat-panel[hidden] { display: none; }
+    .ai-chat-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; color: white; background: var(--berry); }
+    .ai-chat-heading { display: flex; align-items: center; gap: 10px; }
+    .ai-chat-heading strong { display: block; font-family: Georgia, serif; font-size: 17px; }
+    .ai-chat-heading small { display: block; margin-top: 3px; opacity: .9; font-size: 11px; }
+    .ai-chat-close { width: 36px; height: 36px; border: 0; border-radius: 50%; color: white; background: #ffffff24; font-size: 22px; }
+    .ai-chat-messages { display: flex; flex: 1; flex-direction: column; gap: 10px; overflow-y: auto; padding: 15px; }
+    .ai-chat-message { max-width: 88%; padding: 10px 12px; border-radius: 14px; background: #f5ece6; font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ai-chat-message.customer { align-self: flex-end; color: white; background: var(--berry); }
+    .ai-chat-message.assistant { align-self: flex-start; }
+    .ai-chat-suggestions { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 13px 10px; }
+    .ai-chat-suggestions button { padding: 7px 10px; border: 1px solid #eadbd1; border-radius: 999px; color: var(--berry-dark); background: #fff9f1; font-size: 11px; }
+    .ai-chat-suggestions button:hover { background: #f7e9e2; }
+    .ai-chat-form { display: flex; gap: 8px; padding: 11px; border-top: 1px solid var(--line); }
+    .ai-chat-form input { flex: 1; min-width: 0; padding: 11px 12px; border: 1px solid var(--line); border-radius: 999px; }
+    .ai-chat-form .button { padding: 10px 14px; }
+    @media (max-width: 540px) { .ai-widget-launcher { right: 14px; bottom: 14px; padding: 7px 13px 7px 7px; } .ai-robot-icon { width: 44px; height: 44px; } .ai-chat-panel { right: 10px; bottom: 72px; height: min(540px, calc(100dvh - 90px)); } }
     .notice { min-height: 18px; margin: 10px 0 0; color: var(--berry-dark); font-size: 12px; }
     footer { padding: 20px 0 30px; border-top: 1px solid #f0e5db; color: var(--muted); font-size: 12px; text-align: center; line-height: 1.6; }
-    @media (max-width: 790px) { .layout { grid-template-columns: 1fr; } .side { position: static; grid-row: 1; } .admin-layout { grid-template-columns: 1fr; } .admin-nav { position: static; display: flex; flex-wrap: wrap; } .manager-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 790px) { .layout { grid-template-columns: 1fr; } .side { position: static; grid-row: 1; } .customer-workspace { grid-template-columns: 1fr; gap: 13px; } .customer-nav { position: static; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 10px; } .customer-nav strong { width: 100%; padding: 2px 8px 5px; } .customer-nav a { padding: 9px 10px; } .admin-layout { grid-template-columns: 1fr; } .admin-nav { position: static; display: flex; flex-wrap: wrap; } .manager-grid { grid-template-columns: 1fr; } }
     @media (max-width: 540px) { .wrap { width: min(100% - 28px, 1120px); } .topinner { min-height: 67px; } .brandname { font-size: 15px; } .brandmark { width: 38px; height: 38px; } .cart-link { display: none; } .hero { margin-top: 17px; border-radius: 22px; } .hero:after { right: -22%; top: 15px; font-size: 220px; } h1 { font-size: 40px; } .products { grid-template-columns: 1fr; } .product { display: grid; grid-template-columns: 38% 1fr; } .photo { height: 100%; min-height: 190px; aspect-ratio: auto; } .product-info { padding: 13px; } .product h3 { font-size: 18px; } .description { min-height: unset; } .section-heading h2 { font-size: 26px; } }
     @media (max-width: 540px) { .brandmark.has-logo img { max-width: 72px; height: 36px; } .top-actions { gap: 6px; } .top-actions .button { padding: 7px 8px; font-size: 11px; } }
     @media (max-width: 700px) { .hero-logo { display: none; } }
@@ -143,7 +184,7 @@
         <span class="brandmark" id="brandmark"><svg id="brand-fallback" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13h16v6H4zM3 11h18v2H3zM7 11a3 3 0 0 1 6 0m0 0a3 3 0 0 1 6 0M12 5v3m0-5v.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="3" r="1" fill="currentColor"/></svg><img id="brand-logo" alt="Logo Entre Afetos" hidden></span>
         <span class="brandname">Entre Afetos</span>
       </a>
-      <div class="top-actions"><a class="cart-link" href="#pedido">Meu pedido <span id="cart-count">(0)</span></a><button class="button secondary small" id="customer-toggle" type="button">Área do cliente</button><button class="button secondary small" id="manage-toggle" type="button">Área admin</button></div>
+      <div class="top-actions"><a class="cart-link" href="#carrinho" data-customer-target="page-cart">Meu pedido <span id="cart-count">(0)</span></a><a class="social-link" id="instagram-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Visite nosso Instagram" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span>Instagram</span></a><button class="button secondary small" id="customer-toggle" type="button">Área do cliente</button><button class="button secondary small" id="manage-toggle" type="button">Área admin</button></div>
     </div>
   </nav>
 
@@ -186,7 +227,6 @@
       </form>
       <div id="customer-home" hidden>
         <h3>Olá, <span id="customer-name"></span>!</h3>
-        <a class="button small" href="#sabores" style="display:inline-block;text-decoration:none;margin-bottom:12px">Ver cardápio e estoque</a>
         <a class="button small" href="#sabores" style="display:inline-block;text-decoration:none;margin-bottom:12px">Ver cardápio e estoque</a>
         <div id="customer-contact" class="manager-note" aria-live="polite"></div>
         <p>Sua conta de cliente está conectada. Explore os sabores e monte seu pedido.</p>
@@ -280,11 +320,60 @@
       </div>
     </section>
 
-    <div class="section-heading" id="sabores">
-      <div><div class="eyebrow">Nosso catálogo</div><h2>Sabores da vez</h2><p>Consulte o estoque antes de montar o pedido.</p></div>
-      <span class="catalog-count" id="catalog-count"></span>
-    </div>
+    <div class="customer-workspace" aria-label="Área de atendimento ao cliente">
+      <nav class="customer-nav" aria-label="Navegação do cliente">
+        <strong>Atendimento</strong>
+        <a href="#cardapio" data-customer-target="page-catalog" aria-current="page">Cardápio e estoque</a>
+        <a href="#carrinho" data-customer-target="page-cart">Carrinho de compras</a>
+        <a href="#orcamento" data-customer-target="page-quote">Solicitar orçamento</a>
+        <a href="#duvidas" data-customer-target="page-questions">Canal de dúvidas</a>
+        <a href="#ouvidoria" data-customer-target="page-feedback">Ouvidoria</a>
+        <a href="#pedidos-entregas" data-customer-target="page-tracking">Pedidos e entregas</a>
+      </nav>
+      <div class="customer-pages">
+        <section class="customer-page" id="page-catalog" aria-labelledby="sabores">
+          <div class="section-heading" id="sabores">
+            <div><div class="eyebrow">Nosso catálogo</div><h2>Sabores da vez</h2><p>Consulte o estoque antes de montar o pedido.</p></div>
+            <span class="catalog-count" id="catalog-count"></span>
+          </div>
+          <section class="products" id="products" aria-live="polite"></section>
+        </section>
 
+        <section class="customer-page" id="page-cart" hidden aria-labelledby="cart-page-title">
+          <div class="section-heading"><div><div class="eyebrow">Seu pedido</div><h2 id="cart-page-title">Carrinho de compras</h2><p>Revise os bolos e estime a entrega antes de enviar.</p></div></div>
+          <div class="layout"><aside class="side" id="pedido">
+            <div class="panel">
+              <h2>Resumo do pedido</h2>
+              <div id="cart-content"></div>
+              <div class="total"><span>Subtotal dos bolos</span><span id="cart-subtotal">R$ 0,00</span></div>
+              <div class="total"><span>Entrega estimada</span><span id="cart-delivery">Informe o CEP</span></div>
+              <div class="total"><span id="cart-total-label">Total estimado (sem frete)</span><span id="cart-total">R$ 0,00</span></div>
+              <div class="field" style="margin-bottom:10px"><label for="delivery-cep">CEP de entrega para estimar o frete</label><input id="delivery-cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000"><small>O CEP é enviado ao Google para calcular uma rota aproximada.</small></div>
+              <button class="button secondary small" id="estimate-delivery" type="button">Calcular frete estimado</button>
+              <p class="tiny" id="delivery-notice" role="status" aria-live="polite">Informe o CEP para consultar distância e entrega estimada.</p>
+              <button class="button checkout" id="checkout" type="button">Enviar pedido pelo WhatsApp</button>
+              <p class="tiny">O pedido será enviado para combinar disponibilidade, entrega e pagamento.</p>
+            </div>
+          </aside></div>
+        </section>
+
+        <section class="customer-page" id="page-quote" hidden aria-labelledby="quote-title">
+          <div class="section-heading"><div><div class="eyebrow">Uma ocasião especial</div><h2 id="quote-title">Solicitar orçamento</h2><p>Conte um pouco sobre o bolo que você imaginou.</p></div></div>
+          <div class="questions-box">
+            <p>Essas informações vão para o canal de dúvidas, onde a equipe pode continuar o atendimento. O valor final depende da confirmação da Fabi.</p>
+            <form id="quote-form" class="auth-form">
+              <label class="field">Qual bolo ou sabor você gostaria?<input id="quote-flavor" required maxlength="120" placeholder="Ex.: bolo de chocolate com morango"></label>
+              <div class="fields">
+                <label class="field">Tamanho ou número de pessoas<input id="quote-size" maxlength="80" placeholder="Ex.: para 20 pessoas"></label>
+                <label class="field">Data desejada<input id="quote-date" type="date"></label>
+                <label class="field full">CEP (opcional)<input id="quote-cep" inputmode="numeric" maxlength="9" placeholder="00000-000"></label>
+              </div>
+              <button class="button" type="submit">Continuar no canal de dúvidas</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="customer-page" id="page-questions" hidden aria-labelledby="questions-title">
     <section class="questions" aria-labelledby="questions-title">
       <div class="questions-box">
         <h2 id="questions-title">Ficou com dúvida?</h2>
@@ -309,6 +398,9 @@
       </div>
     </section>
 
+    </section>
+
+        <section class="customer-page" id="page-feedback" hidden aria-labelledby="feedback-title-public">
     <section class="questions" aria-labelledby="feedback-title-public">
       <div class="questions-box">
         <h2 id="feedback-title-public">Deixe sua opinião</h2>
@@ -327,24 +419,51 @@
       </div>
     </section>
 
-    <div class="layout">
-      <section class="products" id="products" aria-live="polite"></section>
-      <aside class="side" id="pedido">
-        <div class="panel">
-          <h2>Seu pedido</h2>
-          <div id="cart-content"></div>
-          <div class="total"><span>Subtotal dos bolos</span><span id="cart-subtotal">R$ 0,00</span></div>
-          <div class="total"><span>Entrega estimada</span><span id="cart-delivery">Informe o CEP</span></div>
-          <div class="total"><span id="cart-total-label">Total estimado (sem frete)</span><span id="cart-total">R$ 0,00</span></div>
-          <div class="field" style="margin-bottom:10px"><label for="delivery-cep">CEP de entrega para estimar o frete</label><input id="delivery-cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000"><small>O CEP é enviado ao Google para calcular uma rota aproximada.</small></div>
-          <button class="button secondary small" id="estimate-delivery" type="button">Calcular frete estimado</button>
-          <p class="tiny" id="delivery-notice" role="status" aria-live="polite">Informe o CEP para consultar distância e entrega estimada.</p>
-          <button class="button checkout" id="checkout" type="button">Enviar pedido pelo WhatsApp</button>
-          <p class="tiny">O pedido será enviado para combinar disponibilidade, entrega e pagamento.</p>
-        </div>
-      </aside>
+        </section>
+
+        <section class="customer-page" id="page-tracking" hidden aria-labelledby="tracking-title">
+          <div class="section-heading"><div><div class="eyebrow">Acompanhamento</div><h2 id="tracking-title">Pedidos e entregas</h2><p>Fale com a equipe para confirmar o andamento do seu pedido.</p></div></div>
+          <div class="customer-page-intro">
+            <h3>Como acompanhar</h3>
+            <ol class="tracking-steps">
+              <li>Os pedidos são combinados diretamente pelo WhatsApp.</li>
+              <li>Envie uma mensagem para a Fabi com seu nome e a data do pedido.</li>
+              <li>A equipe confirma a disponibilidade e combina o prazo de entrega.</li>
+            </ol>
+            <a class="button" id="tracking-whatsapp" href="#">Abrir WhatsApp da confeitaria</a>
+            <p class="tiny">O acompanhamento automático ainda não está disponível no site.</p>
+          </div>
+        </section>
+      </div>
     </div>
   </main>
+  <aside class="ai-widget" aria-label="Atendimento virtual">
+    <section class="ai-chat-panel" id="ai-chat-panel" aria-label="Conversa com a assistente da Entre Afetos" hidden>
+      <header class="ai-chat-header">
+        <div class="ai-chat-heading">
+          <span class="ai-robot-icon" aria-hidden="true"><img src="/tororo.jpg" alt=""></span>
+          <div><strong>Tororo</strong><small>Assistente virtual · Entre Afetos</small></div>
+        </div>
+        <button class="ai-chat-close" id="ai-chat-close" type="button" aria-label="Fechar conversa">×</button>
+      </header>
+      <div class="ai-chat-messages" id="ai-chat-messages" role="log" aria-live="polite">
+          <div class="ai-chat-message assistant">Oi! Eu sou o Tororo, assistente virtual da Entre Afetos. Posso ajudar com sabores, pedidos ou uma ideia de bolo. O que você gostaria de saber?</div>
+      </div>
+      <div class="ai-chat-suggestions" aria-label="Sugestões para começar">
+        <button type="button" data-ai-prompt="Quais sabores estão disponíveis hoje?">Ver sabores</button>
+        <button type="button" data-ai-prompt="Quero pedir um orçamento para um bolo.">Pedir orçamento</button>
+        <button type="button" data-ai-prompt="Me ajude a escolher um bolo para uma comemoração.">Me ajude a escolher</button>
+      </div>
+      <form class="ai-chat-form" id="ai-widget-form">
+        <input id="ai-widget-input" maxlength="1000" required placeholder="Escreva sua mensagem..." aria-label="Mensagem para a assistente virtual">
+        <button class="button" id="ai-widget-send" type="submit" aria-label="Enviar mensagem">Enviar</button>
+      </form>
+    </section>
+    <button class="ai-widget-launcher" id="ai-widget-launcher" type="button" aria-expanded="false" aria-controls="ai-chat-panel">
+      <span class="ai-robot-icon" aria-hidden="true"><img src="/tororo.jpg" alt=""></span>
+      <span>Fale com o Tororo</span>
+    </button>
+  </aside>
   <footer><div class="wrap">Entre Afetos · Onde cada sabor conta uma história · Consulte disponibilidade e condições pelo WhatsApp.</div></footer>
 
   <script>
@@ -357,6 +476,32 @@
     let activeFeedbackId = '';
 
     const byId = (id) => document.getElementById(id);
+    function updateInstagramLink(url) {
+      const link = byId('instagram-link');
+      const profile = String(url || '').trim();
+      link.hidden = !profile;
+      if (profile) link.href = profile;
+      else link.removeAttribute('href');
+    }
+    function showCustomerPage(pageId, updateHash = true) {
+      const page = byId(pageId);
+      if (!page) return;
+      document.querySelectorAll('.customer-page').forEach((item) => { item.hidden = item !== page; });
+      document.querySelectorAll('[data-customer-target]').forEach((link) => {
+        if (link.dataset.customerTarget === pageId) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      const pageHash = `#${page.id.replace('page-', '')}`;
+      if (updateHash && location.hash !== pageHash) history.pushState(null, '', pageHash);
+    }
+    document.querySelectorAll('[data-customer-target]').forEach((link) => link.addEventListener('click', (event) => {
+      event.preventDefault();
+      showCustomerPage(link.dataset.customerTarget);
+    }));
+    const customerHashPages = { '#cardapio': 'page-catalog', '#carrinho': 'page-cart', '#orcamento': 'page-quote', '#duvidas': 'page-questions', '#ouvidoria': 'page-feedback', '#pedidos-entregas': 'page-tracking', '#catalog': 'page-catalog', '#cart': 'page-cart', '#quote': 'page-quote', '#questions': 'page-questions', '#feedback': 'page-feedback', '#tracking': 'page-tracking' };
+    window.addEventListener('hashchange', () => { if (customerHashPages[location.hash]) showCustomerPage(customerHashPages[location.hash], false); });
+    window.addEventListener('popstate', () => showCustomerPage(customerHashPages[location.hash] || 'page-catalog', false));
+    showCustomerPage(customerHashPages[location.hash] || 'page-catalog', false);
     const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
     const money = (value) => Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     function updateBrandLogo(data) {
@@ -383,6 +528,62 @@
       if (!response.ok) throw new Error(result.error || 'Não foi possível concluir a ação.');
       return result;
     }
+
+    const aiWidgetPanel = byId('ai-chat-panel');
+    const aiWidgetLauncher = byId('ai-widget-launcher');
+    const aiWidgetMessages = byId('ai-chat-messages');
+    function toggleAiWidget(open) {
+      aiWidgetPanel.hidden = !open;
+      aiWidgetLauncher.setAttribute('aria-expanded', String(open));
+      if (open) byId('ai-widget-input').focus();
+    }
+    function addAiWidgetMessage(text, sender) {
+      const message = document.createElement('div');
+      message.className = `ai-chat-message ${sender}`;
+      message.textContent = text;
+      aiWidgetMessages.append(message);
+      aiWidgetMessages.scrollTop = aiWidgetMessages.scrollHeight;
+      return message;
+    }
+    aiWidgetLauncher.addEventListener('click', () => toggleAiWidget(aiWidgetPanel.hidden));
+    byId('ai-chat-close').addEventListener('click', () => toggleAiWidget(false));
+    async function sendAiWidgetMessage(value) {
+      const text = String(value || '').trim();
+      if (!text) return;
+      const input = byId('ai-widget-input');
+      const sendButton = byId('ai-widget-send');
+      input.value = '';
+      addAiWidgetMessage(text, 'customer');
+      const pending = addAiWidgetMessage('Pensando...', 'assistant');
+      input.disabled = true;
+      sendButton.disabled = true;
+      byId('ai-chat-panel').querySelectorAll('[data-ai-prompt]').forEach((button) => { button.disabled = true; });
+      try {
+        const conversationId = localStorage.getItem('entre-afetos-conversation') || crypto.randomUUID();
+        localStorage.setItem('entre-afetos-conversation', conversationId);
+        const result = await api('/api/chat', {
+          message: text,
+          conversation_id: conversationId,
+          name: byId('chat-name').value.trim(),
+          contact: byId('chat-contact').value.trim(),
+        });
+        localStorage.setItem('entre-afetos-conversation', result.conversation_id);
+        pending.textContent = result.answer;
+      } catch (error) {
+        pending.textContent = error.message;
+      } finally {
+        input.disabled = false;
+        sendButton.disabled = false;
+        byId('ai-chat-panel').querySelectorAll('[data-ai-prompt]').forEach((button) => { button.disabled = false; });
+        aiWidgetMessages.scrollTop = aiWidgetMessages.scrollHeight;
+        input.focus();
+      }
+    }
+    byId('ai-widget-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      sendAiWidgetMessage(byId('ai-widget-input').value);
+    });
+    byId('ai-chat-panel').querySelectorAll('[data-ai-prompt]').forEach((button) => button.addEventListener('click', () => sendAiWidgetMessage(button.dataset.aiPrompt)));
 
     function photoPlaceholder() {
       return '<div class="placeholder"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 25h32v13H8zM6 21h36v4H6zm7 0a5 5 0 0 1 10 0m0 0a5 5 0 0 1 10 0M24 9v5m0-8v.3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="6" r="2" fill="currentColor"/></svg><span>Foto em breve</span></div>';
@@ -564,6 +765,18 @@
           byId('auth-screen').scrollIntoView({ behavior: 'smooth' });
         } else showAuth('customer');
       } catch (error) { alert(error.message); }
+    });
+    byId('quote-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const details = [
+        `Gostaria de um orçamento para: ${byId('quote-flavor').value.trim()}`,
+        byId('quote-size').value.trim() && `Tamanho/pessoas: ${byId('quote-size').value.trim()}`,
+        byId('quote-date').value && `Data desejada: ${byId('quote-date').value}`,
+        byId('quote-cep').value.trim() && `CEP: ${byId('quote-cep').value.trim()}`,
+      ].filter(Boolean).join('. ');
+      byId('question-input').value = details;
+      showCustomerPage('page-questions');
+      byId('question-input').focus();
     });
     async function loadDeliverySettings() {
       const settings = await api('/api/admin/delivery-settings');
@@ -748,7 +961,8 @@
           facebook: byId('facebook-url').value.trim(),
         });
         window.catalogWhatsapp = digits;
-        byId('contact-notice').textContent = digits ? 'WhatsApp salvo.' : 'Contato removido.';
+        updateInstagramLink(byId('instagram-url').value);
+        byId('contact-notice').textContent = 'Contatos e redes sociais salvos.';
       } catch (error) { byId('contact-notice').textContent = error.message; }
     });
 
@@ -965,6 +1179,17 @@
         const catalog = await api('/api/catalog');
         products = catalog.products.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
         window.catalogWhatsapp = catalog.whatsapp;
+        updateInstagramLink(catalog.instagram);
+        const trackingPhone = String(catalog.whatsapp || '').replace(/\D/g, '');
+        if (trackingPhone) {
+          byId('tracking-whatsapp').href = `https://wa.me/${trackingPhone}?text=${encodeURIComponent('Olá, gostaria de acompanhar meu pedido.')}`;
+          byId('tracking-whatsapp').target = '_blank';
+          byId('tracking-whatsapp').rel = 'noopener noreferrer';
+        } else {
+          byId('tracking-whatsapp').textContent = 'WhatsApp ainda não cadastrado';
+          byId('tracking-whatsapp').removeAttribute('href');
+          byId('tracking-whatsapp').setAttribute('aria-disabled', 'true');
+        }
         updateBrandLogo(catalog.logo || '');
         renderProducts();
         renderCart();
