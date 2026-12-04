@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9f1">
+  <title>Entre Afetos | Bolos artesanais</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #382a27; --muted: #86746e; --berry: #a64755; --berry-dark: #843541;
+      --cream: #fff9f1; --paper: #fffdfa; --peach: #f4ded1; --line: #eadbd1;
+      font-family: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--cream); }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .wrap { width: min(1120px, 100% - 40px); margin: auto; }
+    .topbar { border-bottom: 1px solid #f0e5db; background: #fffaf5ed; }
+    .topinner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+    .brandmark { display: grid; width: 43px; height: 43px; place-items: center; border-radius: 15px; color: white; background: var(--berry); }
+    .brandmark svg { width: 25px; }
+    .brandmark.has-logo { width: auto; padding: 0; background: transparent; }
+    .brandmark img { width: auto; max-width: 170px; height: 48px; object-fit: contain; }
+    .brandmark img[hidden], .brandmark svg[hidden] { display: none; }
+    .brandmark img:not([hidden]) { display: block; }
+    #logo-preview[hidden] { display: none; }
+    #logo-preview:not([hidden]) { display: block; }
+    .brandname { font-family: Georgia, serif; font-size: 18px; font-weight: 700; letter-spacing: -.3px; }
+    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .cart-link { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .button { border: 0; border-radius: 999px; padding: 11px 17px; color: white; background: var(--berry); font-weight: 650; transition: .15s; }
+    .button:hover { background: var(--berry-dark); transform: translateY(-1px); }
+    .button.secondary { color: var(--berry-dark); background: #f7e9e2; }
+    .button.secondary:hover { background: #f0d9ce; }
+    .button.small { padding: 8px 12px; font-size: 13px; }
+    .hero { position: relative; overflow: hidden; margin: 28px auto 24px; padding: clamp(30px, 6vw, 62px); border: 1px solid #f0e0d5; border-radius: 28px; background: linear-gradient(112deg, #f8e7dc 0%, #faeee5 54%, #f3dfd4 100%); }
+    .hero:after { content: "✿"; position: absolute; right: 6%; top: -72px; color: #d8a69a55; font-size: 310px; line-height: 1; transform: rotate(-17deg); pointer-events: none; }
+    .hero-content { position: relative; z-index: 1; max-width: 610px; }
+    .hero-logo { position: absolute; z-index: 0; top: 50%; right: 4%; width: min(34%, 340px); aspect-ratio: 1; object-fit: contain; transform: translateY(-50%); }
+    .eyebrow { color: var(--berry-dark); font-size: 12px; font-weight: 750; letter-spacing: 1.8px; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 570px; margin: 12px 0; font-family: Georgia, serif; font-size: clamp(38px, 6vw, 62px); line-height: 1.05; letter-spacing: -1.8px; }
+    .hero p { max-width: 470px; margin-bottom: 22px; color: #765f57; font-size: 16px; line-height: 1.65; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 34px 0 17px; }
+    .section-heading h2 { margin: 0 0 4px; font-family: Georgia, serif; font-size: 30px; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 14px; }
+    .catalog-count { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 285px; gap: 25px; align-items: start; padding-bottom: 46px; }
+    .products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+    .product { overflow: hidden; border: 1px solid var(--line); border-radius: 19px; background: var(--paper); box-shadow: 0 7px 20px #653d2010; }
+    .photo { display: grid; width: 100%; aspect-ratio: 1.45; place-items: center; overflow: hidden; color: #b78a7b; background: linear-gradient(140deg, #f5e2d6, #fcf2e9); }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .placeholder { display: grid; justify-items: center; gap: 7px; font-size: 12px; }
+    .placeholder svg { width: 45px; height: 45px; opacity: .75; }
+    .product-info { padding: 15px 16px 16px; }
+    .product-title-row { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+    .product h3 { margin: 0; font-family: Georgia, serif; font-size: 20px; }
+    .price { color: var(--berry-dark); font-weight: 750; white-space: nowrap; }
+    .description { min-height: 40px; margin: 9px 0 12px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .stockline { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 13px; color: #76645c; font-size: 12px; }
+    .stock { padding: 5px 9px; border-radius: 99px; color: #466a49; background: #eaf3e7; font-weight: 650; }
+    .stock.out { color: #8b4a48; background: #f8e9e5; }
+    .product-buttons { display: flex; gap: 8px; }
+    .product-buttons .button { flex: 1; }
+    .product-buttons .button:disabled { cursor: not-allowed; opacity: .5; transform: none; }
+    .manage-buttons { display: flex; gap: 8px; margin-top: 11px; }
+    .text-button { padding: 3px 0; border: 0; color: var(--muted); background: transparent; font-size: 12px; text-decoration: underline; }
+    .text-button.delete { color: #a3444a; }
+    .empty { grid-column: 1 / -1; padding: 42px 18px; border: 1px dashed #d9bfb2; border-radius: 19px; color: var(--muted); background: #fffdf9; text-align: center; line-height: 1.6; }
+    .empty strong { display: block; margin-bottom: 6px; color: var(--ink); font-family: Georgia, serif; font-size: 21px; }
+    .side { position: sticky; top: 18px; display: grid; gap: 15px; }
+    .panel { padding: 19px; border: 1px solid var(--line); border-radius: 19px; background: #fffdfa; box-shadow: 0 7px 20px #653d2010; }
+    .panel h2 { margin: 0 0 14px; font-family: Georgia, serif; font-size: 22px; }
+    .cart-empty { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .cart-items { display: grid; gap: 11px; margin-bottom: 13px; }
+    .cart-item { display: flex; align-items: start; justify-content: space-between; gap: 10px; font-size: 13px; }
+    .cart-item small { display: block; margin-top: 3px; color: var(--muted); }
+    .cart-item button { border: 0; color: var(--berry); background: none; }
+    .total { display: flex; justify-content: space-between; margin: 13px 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 700; }
+    .checkout { width: 100%; }
+    .tiny { margin: 10px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    #manager { margin: 0 auto 25px; }
+    #manager[hidden] { display: none; }
+    #auth-screen[hidden], #customer-home[hidden] { display: none; }
+    .auth-screen { max-width: 600px; margin: 20px auto; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); }
+    .auth-switch { display: flex; gap: 9px; margin: 15px 0; }
+    .auth-form { display: grid; gap: 12px; }
+    .auth-form[hidden] { display: none; }
+    .manager-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(240px, .85fr); gap: 16px; }
+    .admin-layout { display: grid; grid-template-columns: 185px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .admin-nav { position: sticky; top: 14px; display: grid; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+    .admin-nav a { padding: 8px; border-radius: 9px; color: var(--berry-dark); text-decoration: none; font-size: 13px; }
+    .admin-nav a:hover, .admin-nav a:focus { background: #f7e9e2; }
+    .admin-content { min-width: 0; display: grid; gap: 16px; }
+    .admin-record-section { scroll-margin-top: 16px; }
+    .admin-record-list { display: grid; gap: 10px; }
+    .admin-record { padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .admin-record p { margin: 7px 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .admin-detail { margin-top: 16px; padding: 16px; border-radius: 14px; background: #fbf4ed; }
+    .admin-detail[hidden] { display: none; }
+    .conversation-messages { display: grid; gap: 9px; max-height: 380px; overflow-y: auto; margin: 12px 0; padding: 12px; background: white; border-radius: 10px; }
+    .conversation-message { padding: 9px; border-radius: 9px; background: #fbf4ed; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .conversation-message.assistant { background: #f1f4e9; }
+    .feedback-comment { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .manager-card { padding: 20px; border: 1px solid #e6c9bb; border-radius: 19px; background: #fffdfa; }
+    .manager-card h2 { margin-bottom: 5px; font-family: Georgia, serif; font-size: 23px; }
+    .manager-card > p { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .field { display: grid; gap: 6px; color: #685650; font-size: 12px; font-weight: 650; }
+    .field.full { grid-column: 1 / -1; }
+    .field input, .field textarea { width: 100%; padding: 11px 12px; border: 1px solid #e4d4cb; border-radius: 11px; outline: none; color: var(--ink); background: white; font-weight: 400; }
+    .field input:focus, .field textarea:focus { border-color: #bd7a78; box-shadow: 0 0 0 3px #a6475518; }
+    .field textarea { min-height: 76px; resize: vertical; }
+    .field input[type=file] { padding: 9px; font-size: 12px; }
+    .form-actions { display: flex; gap: 9px; margin-top: 14px; }
+    .form-actions .button { flex: 1; }
+    .manager-note { padding: 13px; border-radius: 12px; color: #765f57; background: #fbf0e8; font-size: 12px; line-height: 1.55; }
+    .questions { margin: 0 auto 28px; }
+    .questions-box { max-width: 760px; padding: 20px; border: 1px solid var(--line); border-radius: 19px; background: var(--paper); }
+    .questions-box h2 { margin: 0 0 6px; font-family: Georgia, serif; }
+    .questions-box p { color: var(--muted); font-size: 14px; }
+    .question-form { display: flex; gap: 10px; }
+    .question-form input { flex: 1; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 11px; }
+    .question-accessibility { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+    .question-accessibility button { min-height: 44px; }
+    .voice-note { margin: 8px 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .answer { white-space: pre-wrap; line-height: 1.6; }
+    .notice { min-height: 18px; margin: 10px 0 0; color: var(--berry-dark); font-size: 12px; }
+    footer { padding: 20px 0 30px; border-top: 1px solid #f0e5db; color: var(--muted); font-size: 12px; text-align: center; line-height: 1.6; }
+    @media (max-width: 790px) { .layout { grid-template-columns: 1fr; } .side { position: static; grid-row: 1; } .admin-layout { grid-template-columns: 1fr; } .admin-nav { position: static; display: flex; flex-wrap: wrap; } .manager-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 540px) { .wrap { width: min(100% - 28px, 1120px); } .topinner { min-height: 67px; } .brandname { font-size: 15px; } .brandmark { width: 38px; height: 38px; } .cart-link { display: none; } .hero { margin-top: 17px; border-radius: 22px; } .hero:after { right: -22%; top: 15px; font-size: 220px; } h1 { font-size: 40px; } .products { grid-template-columns: 1fr; } .product { display: grid; grid-template-columns: 38% 1fr; } .photo { height: 100%; min-height: 190px; aspect-ratio: auto; } .product-info { padding: 13px; } .product h3 { font-size: 18px; } .description { min-height: unset; } .section-heading h2 { font-size: 26px; } }
+    @media (max-width: 540px) { .brandmark.has-logo img { max-width: 72px; height: 36px; } .top-actions { gap: 6px; } .top-actions .button { padding: 7px 8px; font-size: 11px; } }
+    @media (max-width: 700px) { .hero-logo { display: none; } }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="wrap topinner">
+      <a class="brand" href="#inicio" aria-label="Entre Afetos, início">
+        <span class="brandmark" id="brandmark"><svg id="brand-fallback" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13h16v6H4zM3 11h18v2H3zM7 11a3 3 0 0 1 6 0m0 0a3 3 0 0 1 6 0M12 5v3m0-5v.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="3" r="1" fill="currentColor"/></svg><img id="brand-logo" alt="Logo Entre Afetos" hidden></span>
+        <span class="brandname">Entre Afetos</span>
+      </a>
+      <div class="top-actions"><a class="cart-link" href="#pedido">Meu pedido <span id="cart-count">(0)</span></a><button class="button secondary small" id="customer-toggle" type="button">Área do cliente</button><button class="button secondary small" id="manage-toggle" type="button">Área admin</button></div>
+    </div>
+  </nav>
+
+  <main class="wrap" id="inicio">
+    <section class="hero">
+      <img class="hero-logo" id="hero-logo" src="/logo.jpg" alt="Entre Afetos — bolos, café, livros e experiências">
+      <div class="hero-content">
+        <div class="eyebrow">Onde cada sabor conta uma história</div>
+        <h1>Um bolo gostoso muda qualquer momento.</h1>
+        <p>Conheça os sabores disponíveis e monte seu pedido. Cada fornada é preparada com cuidado pela Fabi.</p>
+        <a class="button" href="#sabores" style="display:inline-block;text-decoration:none">Ver sabores</a>
+      </div>
+    </section>
+
+    <section id="auth-screen" class="auth-screen" hidden aria-labelledby="auth-title">
+      <h2 id="auth-title">Acesse sua conta</h2>
+      <div class="auth-switch">
+        <button class="button secondary small" type="button" data-auth-role="customer">Cliente</button>
+        <button class="button secondary small" type="button" data-auth-role="admin">Administrador</button>
+      </div>
+      <form id="customer-login-form" class="auth-form">
+        <h3>Entrar como cliente</h3>
+        <label class="field">Usuário<input name="username" required minlength="3" maxlength="30" autocomplete="username"></label>
+        <label class="field">Senha<input name="password" required type="password" minlength="8" autocomplete="current-password"></label>
+        <button class="button" type="submit">Entrar</button>
+        <button class="text-button" id="show-register" type="button">Criar conta de cliente</button>
+      </form>
+      <form id="customer-register-form" class="auth-form" hidden>
+        <h3>Criar conta de cliente</h3>
+        <label class="field">Usuário<input name="username" required minlength="3" maxlength="30" autocomplete="username"></label>
+        <label class="field">Senha (mínimo 8 caracteres)<input name="password" required type="password" minlength="8" autocomplete="new-password"></label>
+        <button class="button" type="submit">Criar conta</button>
+        <button class="text-button" id="show-customer-login" type="button">Já tenho uma conta</button>
+      </form>
+      <form id="admin-login-form" class="auth-form" hidden>
+        <h3>Entrar como administrador</h3>
+        <label class="field">Usuário<input name="username" required autocomplete="username"></label>
+        <label class="field">Senha<input name="password" required type="password" autocomplete="current-password"></label>
+        <button class="button" type="submit">Entrar no gerenciamento</button>
+      </form>
+      <div id="customer-home" hidden>
+        <h3>Olá, <span id="customer-name"></span>!</h3>
+        <a class="button small" href="#sabores" style="display:inline-block;text-decoration:none;margin-bottom:12px">Ver cardápio e estoque</a>
+        <a class="button small" href="#sabores" style="display:inline-block;text-decoration:none;margin-bottom:12px">Ver cardápio e estoque</a>
+        <div id="customer-contact" class="manager-note" aria-live="polite"></div>
+        <p>Sua conta de cliente está conectada. Explore os sabores e monte seu pedido.</p>
+        <button class="button secondary small" id="customer-logout" type="button">Sair da conta</button>
+      </div>
+      <p class="notice" id="auth-notice" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="manager" hidden aria-label="Gerenciar catálogo">
+      <div class="admin-layout">
+        <nav class="admin-nav" aria-label="Navegação da administração">
+          <strong>Painel admin</strong>
+          <a href="#admin-catalog">Catálogo</a>
+          <a href="#admin-business">Contatos e entrega</a>
+          <a href="#admin-conversations">Conversas</a>
+          <a href="#admin-feedback">Feedbacks</a>
+        </nav>
+        <div class="admin-content">
+        <div class="manager-grid">
+        <div class="manager-card" id="admin-catalog">
+          <h2 id="form-title">Adicionar um bolo</h2>
+          <p>Cadastre o sabor, o valor, o estoque e uma foto do seu bolo.</p>
+          <form id="product-form">
+            <input id="product-id" type="hidden">
+            <div class="fields">
+              <label class="field full">Nome do sabor<input id="product-name" required maxlength="60" placeholder="Ex.: Cenoura com brigadeiro"></label>
+              <label class="field full">Descrição curta<textarea id="product-description" maxlength="180" placeholder="Conte um detalhe gostoso sobre esse bolo"></textarea></label>
+              <label class="field">Preço (R$)<input id="product-price" type="number" min="0.01" step="0.01" required placeholder="35,00"></label>
+              <label class="field">Unidades disponíveis<input id="product-stock" type="number" min="0" step="1" required value="1"></label>
+              <label class="field full">Foto do seu bolo<input id="product-photo" type="file" accept="image/*"><span id="photo-help" style="font-weight:400">Escolha uma foto do celular ou computador.</span></label>
+            </div>
+            <div class="form-actions"><button class="button" type="submit" id="save-product">Salvar bolo</button><button class="button secondary" type="button" id="cancel-edit" hidden>Cancelar edição</button></div>
+            <p class="notice" id="form-notice" role="status"></p>
+          </form>
+        </div>
+        <div class="manager-card" id="admin-business">
+          <h2>Contato para pedidos</h2>
+          <p>Informe o WhatsApp com código do país e DDD. Exemplo: 55 + DDD + número.</p>
+          <label class="field">WhatsApp<input id="whatsapp-number" type="tel" inputmode="numeric" placeholder="5511999999999"></label>
+          <label class="field" style="margin-top:12px">Instagram<input id="instagram-url" type="url" placeholder="https://instagram.com/seuperfil"></label>
+          <label class="field" style="margin-top:12px">Facebook<input id="facebook-url" type="url" placeholder="https://facebook.com/suapagina"></label>
+          <label class="field" style="margin-top:12px">Logo (PNG, JPG ou WebP)<input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp"><small>A imagem será ajustada para caber no cabeçalho.</small></label>
+          <img id="logo-preview" alt="Prévia do logo" hidden style="max-width:220px;max-height:90px;object-fit:contain;margin-top:10px">
+          <div class="form-actions"><button class="button secondary" id="save-logo" type="button">Salvar logo</button></div>
+          <p class="notice" id="logo-notice" role="status"></p>
+          <h3 style="margin:22px 0 8px">Entrega por distância</h3>
+          <p>O dado fica privado no servidor. Para preservar a privacidade, use um CEP de referência comercial em vez de endereço residencial. O CEP do cliente e essa origem são enviados ao Google para calcular a rota.</p>
+          <label class="field">CEP ou endereço comercial de origem<input id="delivery-origin" maxlength="250" placeholder="CEP comercial ou ponto de saída"></label>
+          <div class="fields" style="margin-top:12px">
+            <label class="field">Taxa base (R$)<input id="delivery-base" type="number" min="0" step="0.01" value="0"></label>
+            <label class="field">Valor por km (R$)<input id="delivery-per-km" type="number" min="0" step="0.01" value="0"></label>
+            <label class="field full">Limite da área em km (0 = sem limite)<input id="delivery-max-km" type="number" min="0" step="0.1" value="0"></label>
+          </div>
+          <div class="form-actions"><button class="button secondary" id="save-delivery-settings" type="button">Salvar entrega</button></div>
+          <p class="notice" id="delivery-settings-notice" role="status"></p>
+          <div class="form-actions"><button class="button secondary" id="save-contact" type="button">Salvar contato</button></div>
+          <p class="notice" id="contact-notice" role="status"></p>
+          <div class="manager-note"><strong>Gerenciamento protegido:</strong> bolos, fotos e contato são salvos no servidor. A senha deve ser configurada no ambiente do servidor.</div>
+        </div>
+      </div>
+      <section class="manager-card admin-record-section" id="admin-conversations">
+        <div class="section-heading"><div><h2>Conversas do atendimento</h2><p>As mensagens enviadas pelo chat do site aparecem aqui para acompanhamento.</p></div><button class="button secondary small" id="refresh-conversations" type="button">Atualizar</button></div>
+        <div id="conversation-list" class="admin-record-list"></div>
+        <div id="conversation-detail" class="admin-detail" hidden>
+          <h3 id="conversation-title"></h3>
+          <p id="conversation-contact"></p>
+          <div id="conversation-messages" class="conversation-messages" role="log" aria-live="polite"></div>
+          <div class="fields">
+            <label class="field">Situação<select id="conversation-status"><option value="open">Aberta</option><option value="waiting">Aguardando equipe/cliente</option><option value="resolved">Resolvida</option><option value="archived">Arquivada</option></select></label>
+            <label class="field full">Nota interna<textarea id="conversation-note" maxlength="2000" placeholder="Próximo passo ou observação para a equipe"></textarea></label>
+          </div>
+          <button class="button small" id="save-conversation" type="button">Salvar acompanhamento</button>
+          <p class="notice" id="conversation-notice" role="status"></p>
+        </div>
+      </section>
+      <section class="manager-card admin-record-section" id="admin-feedback">
+        <div class="section-heading"><div><h2>Opiniões dos clientes</h2><p>Feedbacks de clientes novos, atuais e antigos.</p></div><button class="button secondary small" id="refresh-feedback" type="button">Atualizar</button></div>
+        <div id="feedback-list" class="admin-record-list"></div>
+        <div id="feedback-detail" class="admin-detail" hidden>
+          <h3 id="feedback-title"></h3>
+          <p id="feedback-comment" class="feedback-comment"></p>
+          <div class="fields">
+            <label class="field">Situação<select id="feedback-status"><option value="new">Novo</option><option value="reviewing">Em análise</option><option value="responded">Respondido</option><option value="archived">Arquivado</option></select></label>
+            <label class="field full">Nota interna<textarea id="feedback-note" maxlength="2000" placeholder="Ação ou observação interna"></textarea></label>
+          </div>
+          <button class="button small" id="save-feedback" type="button">Salvar acompanhamento</button>
+          <p class="notice" id="feedback-notice" role="status"></p>
+        </div>
+      </section>
+      </div>
+      </div>
+    </section>
+
+    <div class="section-heading" id="sabores">
+      <div><div class="eyebrow">Nosso catálogo</div><h2>Sabores da vez</h2><p>Consulte o estoque antes de montar o pedido.</p></div>
+      <span class="catalog-count" id="catalog-count"></span>
+    </div>
+
+    <section class="questions" aria-labelledby="questions-title">
+      <div class="questions-box">
+        <h2 id="questions-title">Ficou com dúvida?</h2>
+        <p>O Gemini atende dúvidas sobre bolos, ajuda a montar pedidos de orçamento e registra o histórico para a equipe acompanhar.</p>
+        <div class="fields" style="margin:12px 0">
+          <label class="field">Nome (opcional)<input id="chat-name" maxlength="60" autocomplete="name"></label>
+          <label class="field">WhatsApp para retorno (opcional)<input id="chat-contact" type="tel" inputmode="tel" maxlength="20" autocomplete="tel"></label>
+        </div>
+        <p class="voice-note">As mensagens ficam salvas para a equipe acompanhar. Se informar o WhatsApp, ele também será guardado para retorno. Não envie senhas ou dados de pagamento.</p>
+        <form class="question-form" id="question-form">
+          <input id="question-input" maxlength="1000" required placeholder="Escreva sua dúvida..." aria-label="Sua dúvida">
+          <button class="button" id="question-send" type="submit">Perguntar</button>
+        </form>
+        <div class="question-accessibility">
+          <button class="button secondary" id="voice-input" type="button">🎙 Falar pergunta</button>
+          <button class="button secondary" id="read-answer" type="button" hidden>🔊 Ouvir resposta</button>
+          <button class="button secondary" id="stop-reading" type="button" hidden>Parar leitura</button>
+        </div>
+        <p class="voice-note" id="voice-notice" role="status" aria-live="polite">Se usar o microfone, o navegador poderá enviar o áudio ao serviço de reconhecimento para transcrever. Revise o texto antes de tocar em “Perguntar”.</p>
+        <p class="answer" id="question-answer" role="status" aria-live="polite"></p>
+        <button class="text-button" id="new-conversation" type="button">Começar outra conversa</button>
+      </div>
+    </section>
+
+    <section class="questions" aria-labelledby="feedback-title-public">
+      <div class="questions-box">
+        <h2 id="feedback-title-public">Deixe sua opinião</h2>
+        <p>Queremos ouvir clientes novos, atuais e antigos para melhorar a Entre Afetos.</p>
+        <form id="feedback-form" class="auth-form">
+          <div class="fields">
+            <label class="field">Você é cliente<select id="feedback-customer-type" required><option value="">Selecione</option><option value="new">Novo(a)</option><option value="current">Atual</option><option value="past">Já comprou antes</option></select></label>
+            <label class="field">Nota<select id="feedback-rating" required><option value="">Selecione</option><option value="5">5 — Adorei</option><option value="4">4 — Gostei</option><option value="3">3 — Regular</option><option value="2">2 — Pode melhorar</option><option value="1">1 — Não gostei</option></select></label>
+          </div>
+          <label class="field">Nome (opcional)<input id="feedback-name" maxlength="60" autocomplete="name"></label>
+          <label class="field">Comentário<textarea id="feedback-comment-input" required maxlength="2000" placeholder="Conte o que achou do atendimento, dos sabores ou da experiência"></textarea></label>
+          <p class="voice-note">A opinião será lida pela equipe da Entre Afetos. Evite incluir dados pessoais ou de pagamento.</p>
+          <button class="button" type="submit" id="send-feedback">Enviar opinião</button>
+          <p class="notice" id="feedback-form-notice" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="products" id="products" aria-live="polite"></section>
+      <aside class="side" id="pedido">
+        <div class="panel">
+          <h2>Seu pedido</h2>
+          <div id="cart-content"></div>
+          <div class="total"><span>Subtotal dos bolos</span><span id="cart-subtotal">R$ 0,00</span></div>
+          <div class="total"><span>Entrega estimada</span><span id="cart-delivery">Informe o CEP</span></div>
+          <div class="total"><span id="cart-total-label">Total estimado (sem frete)</span><span id="cart-total">R$ 0,00</span></div>
+          <div class="field" style="margin-bottom:10px"><label for="delivery-cep">CEP de entrega para estimar o frete</label><input id="delivery-cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000"><small>O CEP é enviado ao Google para calcular uma rota aproximada.</small></div>
+          <button class="button secondary small" id="estimate-delivery" type="button">Calcular frete estimado</button>
+          <p class="tiny" id="delivery-notice" role="status" aria-live="polite">Informe o CEP para consultar distância e entrega estimada.</p>
+          <button class="button checkout" id="checkout" type="button">Enviar pedido pelo WhatsApp</button>
+          <p class="tiny">O pedido será enviado para combinar disponibilidade, entrega e pagamento.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer><div class="wrap">Entre Afetos · Onde cada sabor conta uma história · Consulte disponibilidade e condições pelo WhatsApp.</div></footer>
+
+  <script>
+    const cart = new Map();
+    let products = [];
+    let selectedPhoto = '';
+    let deliveryEstimate = null;
+    let selectedLogo = '';
+    let activeConversationId = '';
+    let activeFeedbackId = '';
+
+    const byId = (id) => document.getElementById(id);
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+    const money = (value) => Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    function updateBrandLogo(data) {
+      const image = byId('brand-logo');
+      const fallback = byId('brand-fallback');
+      const mark = byId('brandmark');
+      const source = data || '/logo.jpg';
+      image.onerror = () => { image.hidden = true; fallback.hidden = false; mark.classList.remove('has-logo'); };
+      image.src = source;
+      image.hidden = false;
+      fallback.hidden = true;
+      mark.classList.add('has-logo');
+      byId('hero-logo').src = source;
+    }
+    function setLogoPreview(data) {
+      selectedLogo = data || '';
+      const preview = byId('logo-preview');
+      preview.src = selectedLogo;
+      preview.hidden = !selectedLogo;
+    }
+    async function api(path, data) {
+      const response = await fetch(path, { method: data ? 'POST' : 'GET', credentials: 'same-origin', headers: data ? { 'Content-Type': 'application/json' } : {}, body: data ? JSON.stringify(data) : undefined });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Não foi possível concluir a ação.');
+      return result;
+    }
+
+    function photoPlaceholder() {
+      return '<div class="placeholder"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 25h32v13H8zM6 21h36v4H6zm7 0a5 5 0 0 1 10 0m0 0a5 5 0 0 1 10 0M24 9v5m0-8v.3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="6" r="2" fill="currentColor"/></svg><span>Foto em breve</span></div>';
+    }
+
+    function renderProducts() {
+      const list = byId('products');
+      byId('catalog-count').textContent = `${products.length} ${products.length === 1 ? 'sabor cadastrado' : 'sabores cadastrados'}`;
+      if (!products.length) {
+        list.innerHTML = '<div class="empty"><strong>Seu catálogo começa aqui 🍰</strong>Toque em “Gerenciar bolos” para cadastrar sabores, preços, estoque e fotos.</div>';
+        return;
+      }
+      list.innerHTML = products.map((product) => {
+        const stock = Number(product.stock) || 0;
+        const available = stock > 0;
+        return `<article class="product">
+          <div class="photo">${product.photo ? `<img src="${product.photo}" alt="Bolo ${escapeHtml(product.name)}" loading="lazy">` : photoPlaceholder()}</div>
+          <div class="product-info">
+            <div class="product-title-row"><h3>${escapeHtml(product.name)}</h3><span class="price">${money(product.price)}</span></div>
+            <p class="description">${escapeHtml(product.description || 'Feito com carinho pela Fabi.')}</p>
+            <div class="stockline"><span>Estoque</span><span class="stock ${available ? '' : 'out'}">${available ? `${stock} ${stock === 1 ? 'unidade' : 'unidades'}` : 'Esgotado'}</span></div>
+            <div class="product-buttons"><button class="button small add-cart" data-add="${escapeHtml(product.id)}" ${available ? '' : 'disabled'}>Adicionar ao pedido</button></div>
+            ${byId('manager').hidden ? '' : `<div class="manage-buttons"><button class="text-button" data-edit="${escapeHtml(product.id)}">Editar</button><button class="text-button delete" data-delete="${escapeHtml(product.id)}">Excluir</button></div>`}
+          </div>
+        </article>`;
+      }).join('');
+      list.querySelectorAll('[data-add]').forEach((button) => button.addEventListener('click', () => addToCart(button.dataset.add)));
+      list.querySelectorAll('[data-edit]').forEach((button) => button.addEventListener('click', () => editProduct(button.dataset.edit)));
+      list.querySelectorAll('[data-delete]').forEach((button) => button.addEventListener('click', () => deleteProduct(button.dataset.delete)));
+    }
+
+    function renderCart() {
+      const items = [...cart.entries()].map(([id, quantity]) => ({ product: products.find((item) => item.id === id), quantity })).filter((item) => item.product);
+      const subtotal = items.reduce((sum, item) => sum + Number(item.product.price) * item.quantity, 0);
+      byId('cart-count').textContent = `(${items.reduce((sum, item) => sum + item.quantity, 0)})`;
+      byId('cart-subtotal').textContent = money(subtotal);
+      byId('cart-delivery').textContent = deliveryEstimate ? `${money(deliveryEstimate.delivery_fee)} (${deliveryEstimate.distance_km} km)` : 'Informe o CEP';
+      const deliveryFee = items.length && deliveryEstimate ? deliveryEstimate.delivery_fee : 0;
+      byId('cart-total').textContent = money(subtotal + deliveryFee);
+      byId('cart-total-label').textContent = deliveryEstimate ? 'Total estimado' : 'Total estimado (sem frete)';
+      byId('cart-content').innerHTML = items.length ? `<div class="cart-items">${items.map(({ product, quantity }) => `<div class="cart-item"><span>${escapeHtml(product.name)}<small>${quantity} × ${money(product.price)}</small></span><button type="button" aria-label="Remover ${escapeHtml(product.name)}" data-remove="${escapeHtml(product.id)}">Remover</button></div>`).join('')}</div>` : '<p class="cart-empty">Seu pedido ainda está vazio. Escolha um bolo para começar.</p>';
+      byId('cart-content').querySelectorAll('[data-remove]').forEach((button) => button.addEventListener('click', () => { cart.delete(button.dataset.remove); renderCart(); }));
+    }
+
+    function addToCart(id) {
+      const product = products.find((item) => item.id === id);
+      if (!product) return;
+      const current = cart.get(id) || 0;
+      if (current >= Number(product.stock)) return;
+      cart.set(id, current + 1);
+      renderCart();
+    }
+
+    function clearForm() {
+      byId('product-form').reset();
+      byId('product-id').value = '';
+      byId('product-stock').value = 1;
+      byId('form-title').textContent = 'Adicionar um bolo';
+      byId('save-product').textContent = 'Salvar bolo';
+      byId('cancel-edit').hidden = true;
+      byId('photo-help').textContent = 'Escolha uma foto do celular ou computador.';
+      byId('form-notice').textContent = '';
+      selectedPhoto = '';
+    }
+
+    function editProduct(id) {
+      const product = products.find((item) => item.id === id);
+      if (!product) return;
+      byId('product-id').value = product.id;
+      byId('product-name').value = product.name;
+      byId('product-description').value = product.description || '';
+      byId('product-price').value = product.price;
+      byId('product-stock').value = product.stock;
+      byId('form-title').textContent = 'Editar bolo';
+      byId('save-product').textContent = 'Salvar alterações';
+      byId('cancel-edit').hidden = false;
+      byId('photo-help').textContent = product.photo ? 'Já existe uma foto. Escolha outra para substituir.' : 'Esse bolo ainda não tem foto.';
+      selectedPhoto = '';
+      byId('manager').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function deleteProduct(id) {
+      const product = products.find((item) => item.id === id);
+      if (!product || !confirm(`Excluir o sabor “${product.name}”?`)) return;
+      await api('/api/admin/delete', { id });
+      cart.delete(id);
+      await loadProducts();
+    }
+
+    async function compressPhoto(file) {
+      if (!file.type.startsWith('image/')) throw new Error('Escolha um arquivo de imagem.');
+      if (file.size > 12 * 1024 * 1024) throw new Error('A foto deve ter até 12 MB.');
+      const image = await createImageBitmap(file);
+      const scale = Math.min(1, 1400 / Math.max(image.width, image.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(image.width * scale);
+      canvas.height = Math.round(image.height * scale);
+      const context = canvas.getContext('2d');
+      context.fillStyle = '#fff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      image.close();
+      return canvas.toDataURL('image/jpeg', 0.82);
+    }
+
+    async function compressLogo(file) {
+      if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) throw new Error('Escolha um arquivo PNG, JPG ou WebP.');
+      if (file.size > 8 * 1024 * 1024) throw new Error('O arquivo do logo deve ter até 8 MB.');
+      const image = await createImageBitmap(file);
+      const scale = Math.min(1, 520 / Math.max(image.width, image.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+      image.close();
+      const data = canvas.toDataURL('image/png');
+      if (data.length > 1_000_000) throw new Error('O logo ficou grande demais. Use uma imagem menor ou mais simples.');
+      return data;
+    }
+
+    function showAuth(role) {
+      const screen = byId('auth-screen');
+      byId('manager').hidden = true;
+      screen.hidden = false;
+      byId('customer-login-form').hidden = role !== 'customer';
+      byId('customer-register-form').hidden = true;
+      byId('admin-login-form').hidden = role !== 'admin';
+      byId('customer-home').hidden = true;
+      byId('auth-title').textContent = role === 'admin' ? 'Área administrativa' : 'Área do cliente';
+      byId('auth-notice').textContent = '';
+      screen.scrollIntoView({ behavior: 'smooth' });
+    }
+    async function renderCustomerContact() {
+      const catalog = await api('/api/catalog');
+      const box = byId('customer-contact');
+      box.replaceChildren();
+      byId('customer-home').querySelector('p').textContent = 'Confira o cardápio e o estoque atual na página. A disponibilidade pode mudar; confirme com a Fabi antes de fechar o pedido.';
+      const phone = String(catalog.whatsapp || '').replace(/\D/g, '');
+      const heading = document.createElement('strong');
+      heading.textContent = 'Fale com a Fabi para confirmar sabores e estoque';
+      box.append(heading);
+      const links = document.createElement('div');
+      links.style.marginTop = '8px';
+      if (phone) {
+        const whatsapp = document.createElement('a');
+        whatsapp.href = `https://wa.me/${phone}`;
+        whatsapp.target = '_blank';
+        whatsapp.rel = 'noopener noreferrer';
+        whatsapp.textContent = 'WhatsApp';
+        links.append(whatsapp);
+      } else {
+        const missing = document.createElement('span');
+        missing.textContent = 'WhatsApp ainda não cadastrado.';
+        links.append(missing);
+      }
+      for (const [key, label] of [['instagram', 'Instagram'], ['facebook', 'Facebook']]) {
+        if (!catalog[key]) continue;
+        const social = document.createElement('a');
+        social.href = catalog[key];
+        social.target = '_blank';
+        social.rel = 'noopener noreferrer';
+        social.textContent = ` · ${label}`;
+        links.append(social);
+      }
+      box.append(links);
+    }
+    byId('customer-toggle').addEventListener('click', async () => {
+      try {
+        const current = await api('/api/auth/me');
+        if (current.role === 'customer') {
+          byId('auth-screen').hidden = false;
+          byId('customer-login-form').hidden = true;
+          byId('customer-register-form').hidden = true;
+          byId('admin-login-form').hidden = true;
+          byId('customer-home').hidden = false;
+          byId('customer-name').textContent = current.username;
+          byId('auth-title').textContent = 'Área do cliente';
+          await renderCustomerContact();
+          byId('auth-screen').scrollIntoView({ behavior: 'smooth' });
+        } else showAuth('customer');
+      } catch (error) { alert(error.message); }
+    });
+    async function loadDeliverySettings() {
+      const settings = await api('/api/admin/delivery-settings');
+      byId('delivery-origin').value = settings.origin_address || '';
+      byId('delivery-base').value = settings.base_fee ?? 0;
+      byId('delivery-per-km').value = settings.per_km_rate ?? 0;
+      byId('delivery-max-km').value = settings.max_distance_km ?? 0;
+    }
+    byId('manage-toggle').addEventListener('click', async () => {
+      try {
+        if (!byId('manager').hidden) {
+          byId('manager').hidden = true;
+          byId('manage-toggle').textContent = 'Área admin';
+          await api('/api/auth/logout', {});
+          renderProducts();
+          return;
+        }
+        const status = await api('/api/admin/status');
+        if (!status.configured) { alert('Configure ADMIN_USERNAME e ADMIN_PASSWORD no servidor.'); return; }
+        if (status.authenticated) {
+          byId('auth-screen').hidden = true;
+          byId('manager').hidden = false;
+          byId('manage-toggle').textContent = 'Fechar admin';
+          const catalog = await api('/api/catalog');
+          byId('whatsapp-number').value = catalog.whatsapp || '';
+          byId('instagram-url').value = catalog.instagram || '';
+          byId('facebook-url').value = catalog.facebook || '';
+          setLogoPreview(catalog.logo || '');
+          await loadDeliverySettings();
+          await loadAdminInbox();
+          renderProducts();
+          byId('manager').scrollIntoView({ behavior: 'smooth' });
+        } else showAuth('admin');
+      } catch (error) { alert(error.message); }
+    });
+    document.querySelectorAll('[data-auth-role]').forEach((button) => button.addEventListener('click', () => showAuth(button.dataset.authRole)));
+    byId('show-register').addEventListener('click', () => {
+      byId('customer-login-form').hidden = true;
+      byId('customer-register-form').hidden = false;
+    });
+    byId('show-customer-login').addEventListener('click', () => {
+      byId('customer-register-form').hidden = true;
+      byId('customer-login-form').hidden = false;
+    });
+    async function submitAuth(form, endpoint) {
+      const data = Object.fromEntries(new FormData(form));
+      try {
+        const result = await api(endpoint, data);
+        form.reset();
+        byId('auth-notice').textContent = '';
+        if (result.role === 'admin') {
+          byId('auth-screen').hidden = true;
+          byId('manager').hidden = false;
+          byId('manage-toggle').textContent = 'Fechar admin';
+          const catalog = await api('/api/catalog');
+          byId('whatsapp-number').value = catalog.whatsapp || '';
+          byId('instagram-url').value = catalog.instagram || '';
+          byId('facebook-url').value = catalog.facebook || '';
+          setLogoPreview(catalog.logo || '');
+          await loadDeliverySettings();
+          await loadAdminInbox();
+          renderProducts();
+          byId('manager').scrollIntoView({ behavior: 'smooth' });
+        } else {
+          byId('customer-login-form').hidden = true;
+          byId('customer-register-form').hidden = true;
+          byId('admin-login-form').hidden = true;
+          byId('customer-home').hidden = false;
+          byId('customer-name').textContent = result.username;
+          byId('auth-title').textContent = 'Área do cliente';
+          await renderCustomerContact();
+        }
+      } catch (error) { byId('auth-notice').textContent = error.message; }
+    }
+    byId('customer-login-form').addEventListener('submit', (event) => { event.preventDefault(); submitAuth(event.currentTarget, '/api/customer/login'); });
+    byId('customer-register-form').addEventListener('submit', (event) => { event.preventDefault(); submitAuth(event.currentTarget, '/api/customer/register'); });
+    byId('admin-login-form').addEventListener('submit', (event) => { event.preventDefault(); submitAuth(event.currentTarget, '/api/admin/login'); });
+    byId('customer-logout').addEventListener('click', async () => {
+      await api('/api/auth/logout', {});
+      showAuth('customer');
+    });
+    byId('save-delivery-settings').addEventListener('click', async () => {
+      try {
+        await api('/api/admin/delivery-settings', {
+          origin_address: byId('delivery-origin').value.trim(),
+          base_fee: Number(byId('delivery-base').value),
+          per_km_rate: Number(byId('delivery-per-km').value),
+          max_distance_km: Number(byId('delivery-max-km').value),
+        });
+        byId('delivery-settings-notice').textContent = 'Configurações de entrega salvas.';
+      } catch (error) { byId('delivery-settings-notice').textContent = error.message; }
+    });
+    byId('logo-file').addEventListener('change', async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      byId('logo-notice').textContent = 'Preparando a prévia do logo...';
+      try {
+        setLogoPreview(await compressLogo(file));
+        byId('logo-notice').textContent = 'Prévia pronta. Clique em “Salvar logo” para publicar a alteração.';
+      } catch (error) {
+        event.target.value = '';
+        byId('logo-notice').textContent = error.message;
+      }
+    });
+    byId('save-logo').addEventListener('click', async () => {
+      if (!selectedLogo) {
+        byId('logo-notice').textContent = 'Escolha um arquivo de logo primeiro.';
+        return;
+      }
+      try {
+        await api('/api/admin/logo', { logo: selectedLogo });
+        updateBrandLogo(selectedLogo);
+        byId('logo-notice').textContent = 'Logo salvo no catálogo.';
+      } catch (error) { byId('logo-notice').textContent = error.message; }
+    });
+    byId('estimate-delivery').addEventListener('click', async () => {
+      const button = byId('estimate-delivery');
+      const notice = byId('delivery-notice');
+      button.disabled = true;
+      notice.textContent = 'Calculando rota e frete...';
+      try {
+        deliveryEstimate = await api('/api/delivery/estimate', { cep: byId('delivery-cep').value });
+        notice.textContent = `Distância estimada: ${deliveryEstimate.distance_km} km. O CEP indica uma região aproximada; confirme o valor final pelo WhatsApp.`;
+        renderCart();
+      } catch (error) {
+        deliveryEstimate = null;
+        notice.textContent = error.message;
+        renderCart();
+      } finally { button.disabled = false; }
+    });
+    byId('delivery-cep').addEventListener('input', () => {
+      deliveryEstimate = null;
+      renderCart();
+    });
+    byId('product-photo').addEventListener('change', async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      byId('photo-help').textContent = 'Preparando a foto...';
+      try {
+        selectedPhoto = await compressPhoto(file);
+        byId('photo-help').textContent = 'Foto pronta. Ela será salva junto com o bolo.';
+      } catch (error) {
+        selectedPhoto = '';
+        byId('photo-help').textContent = error.message;
+        event.target.value = '';
+      }
+    });
+
+    byId('product-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const id = byId('product-id').value || crypto.randomUUID();
+      const existing = products.find((item) => item.id === id);
+      const product = {
+        id,
+        name: byId('product-name').value.trim(),
+        description: byId('product-description').value.trim(),
+        price: Number(byId('product-price').value),
+        stock: Math.max(0, Math.floor(Number(byId('product-stock').value))),
+        photo: selectedPhoto || existing?.photo || '',
+      };
+      try {
+        await api('/api/admin/product', { product });
+        clearForm();
+        await loadProducts();
+        byId('form-notice').textContent = 'Bolo salvo no catálogo!';
+      } catch (error) {
+        byId('form-notice').textContent = 'Não foi possível salvar. Tente uma foto menor ou libere espaço no navegador.';
+      }
+    });
+
+    byId('cancel-edit').addEventListener('click', clearForm);
+    byId('save-contact').addEventListener('click', async () => {
+      const digits = byId('whatsapp-number').value.replace(/\D/g, '');
+      if (digits && (digits.length < 12 || digits.length > 13)) {
+        byId('contact-notice').textContent = 'Use o código do país, DDD e número. Ex.: 5511999999999.';
+        return;
+      }
+      try {
+        await api('/api/admin/contact', {
+          whatsapp: digits,
+          instagram: byId('instagram-url').value.trim(),
+          facebook: byId('facebook-url').value.trim(),
+        });
+        window.catalogWhatsapp = digits;
+        byId('contact-notice').textContent = digits ? 'WhatsApp salvo.' : 'Contato removido.';
+      } catch (error) { byId('contact-notice').textContent = error.message; }
+    });
+
+    byId('checkout').addEventListener('click', () => {
+      const items = [...cart.entries()].map(([id, quantity]) => ({ product: products.find((item) => item.id === id), quantity })).filter((item) => item.product);
+      if (!items.length) { alert('Adicione um bolo ao pedido primeiro.'); return; }
+      const phone = (window.catalogWhatsapp || '').replace(/\D/g, '');
+      if (!phone) { alert('O WhatsApp para pedidos ainda não foi cadastrado. Abra a área admin para configurá-lo.'); return; }
+      const subtotal = items.reduce((sum, item) => sum + Number(item.product.price) * item.quantity, 0);
+      const lines = items.map(({ product, quantity }) => `• ${quantity}x ${product.name} — ${money(product.price * quantity)}`);
+      const deliveryLine = deliveryEstimate
+        ? `Entrega estimada (${deliveryEstimate.distance_km} km): ${money(deliveryEstimate.delivery_fee)}`
+        : 'Entrega: calcular ou confirmar com a Fabi';
+      const total = subtotal + (deliveryEstimate?.delivery_fee || 0);
+      const totalLine = deliveryEstimate ? `Total estimado: ${money(total)}` : `Total estimado sem frete: ${money(total)}`;
+      const message = `Olá! Gostaria de consultar este pedido:\n${lines.join('\n')}\nSubtotal dos bolos: ${money(subtotal)}\n${deliveryLine}\n${totalLine}\nCEP de entrega: ${byId('delivery-cep').value || 'a combinar'}`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    });
+    const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const voiceButton = byId('voice-input');
+    const voiceNotice = byId('voice-notice');
+    if (!SpeechRecognitionAPI) {
+      voiceButton.disabled = true;
+      voiceNotice.textContent = 'Este navegador não oferece ditado por voz. Você ainda pode digitar sua pergunta e ouvir a resposta.';
+    } else {
+      voiceButton.addEventListener('click', () => {
+        const recognition = new SpeechRecognitionAPI();
+        recognition.lang = 'pt-BR';
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+        recognition.onstart = () => {
+          voiceButton.disabled = true;
+          voiceNotice.textContent = 'Estou ouvindo. Fale sua pergunta; depois revise o texto transcrito.';
+        };
+        recognition.onresult = (event) => {
+          const transcript = Array.from(event.results).map((result) => result[0].transcript).join(' ').trim();
+          byId('question-input').value = [byId('question-input').value.trim(), transcript].filter(Boolean).join(' ');
+          byId('question-input').focus();
+          voiceNotice.textContent = 'Pergunta transcrita. Revise o texto e toque em “Perguntar”.';
+        };
+        recognition.onerror = (event) => {
+          const messages = {
+            'not-allowed': 'O microfone não foi autorizado. Você pode digitar sua pergunta.',
+            'no-speech': 'Não detectei fala. Tente novamente ou digite sua pergunta.',
+            'audio-capture': 'Não encontrei um microfone disponível. Você pode digitar sua pergunta.',
+            'network': 'O serviço de transcrição está indisponível. Você pode digitar sua pergunta.',
+          };
+          voiceNotice.textContent = messages[event.error] || 'Não consegui transcrever. Você pode digitar sua pergunta.';
+        };
+        recognition.onend = () => { voiceButton.disabled = false; };
+        try { recognition.start(); }
+        catch (_) { voiceButton.disabled = false; voiceNotice.textContent = 'Não consegui iniciar o microfone. Tente novamente ou digite sua pergunta.'; }
+      });
+    }
+    const readButton = byId('read-answer');
+    const stopReadingButton = byId('stop-reading');
+    const canReadAloud = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+    readButton.hidden = !canReadAloud;
+    if (canReadAloud) {
+      readButton.addEventListener('click', () => {
+        const text = byId('question-answer').textContent.trim();
+        if (!text) return;
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'pt-BR';
+        utterance.onstart = () => { stopReadingButton.hidden = false; };
+        utterance.onend = () => { stopReadingButton.hidden = true; };
+        utterance.onerror = () => { stopReadingButton.hidden = true; voiceNotice.textContent = 'Não foi possível reproduzir o áudio neste aparelho.'; };
+        window.speechSynthesis.speak(utterance);
+      });
+      stopReadingButton.addEventListener('click', () => {
+        window.speechSynthesis.cancel();
+        stopReadingButton.hidden = true;
+      });
+    }
+    byId('question-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const input = byId('question-input');
+      const button = byId('question-send');
+      const answer = byId('question-answer');
+      if (canReadAloud) window.speechSynthesis.cancel();
+      stopReadingButton.hidden = true;
+      readButton.hidden = true;
+      button.disabled = true;
+      answer.textContent = 'Consultando...';
+      try {
+        const conversationId = localStorage.getItem('entre-afetos-conversation') || crypto.randomUUID();
+        localStorage.setItem('entre-afetos-conversation', conversationId);
+        const result = await api('/api/chat', {
+          message: input.value.trim(),
+          conversation_id: conversationId,
+          name: byId('chat-name').value.trim(),
+          contact: byId('chat-contact').value.trim(),
+        });
+        localStorage.setItem('entre-afetos-conversation', result.conversation_id);
+        answer.textContent = result.answer;
+        readButton.hidden = !canReadAloud;
+      } catch (error) { answer.textContent = error.message; }
+      finally { button.disabled = false; }
+    });
+    byId('new-conversation').addEventListener('click', () => {
+      localStorage.removeItem('entre-afetos-conversation');
+      byId('question-answer').textContent = 'Pronto para começar uma nova conversa.';
+      byId('chat-name').value = '';
+      byId('chat-contact').value = '';
+      readButton.hidden = true;
+    });
+    byId('feedback-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = byId('send-feedback');
+      const notice = byId('feedback-form-notice');
+      button.disabled = true;
+      notice.textContent = 'Enviando sua opinião...';
+      try {
+        await api('/api/feedback', {
+          customer_type: byId('feedback-customer-type').value,
+          rating: Number(byId('feedback-rating').value),
+          name: byId('feedback-name').value.trim(),
+          comment: byId('feedback-comment-input').value.trim(),
+        });
+        event.currentTarget.reset();
+        notice.textContent = 'Obrigado! Sua opinião foi enviada para a equipe.';
+      } catch (error) { notice.textContent = error.message; }
+      finally { button.disabled = false; }
+    });
+
+    function formatServiceDate(value) {
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? value : date.toLocaleString('pt-BR');
+    }
+    const conversationStatusLabels = { open: 'Aberta', waiting: 'Aguardando', resolved: 'Resolvida', archived: 'Arquivada' };
+    const feedbackStatusLabels = { new: 'Novo', reviewing: 'Em análise', responded: 'Respondido', archived: 'Arquivado' };
+    const customerTypeLabels = { new: 'Novo(a)', current: 'Atual', past: 'Já comprou antes' };
+
+    async function loadAdminInbox() {
+      const [conversationData, feedbackData] = await Promise.all([
+        api('/api/admin/conversations'),
+        api('/api/admin/feedback'),
+      ]);
+      const conversationList = byId('conversation-list');
+      conversationList.innerHTML = conversationData.conversations.length
+        ? conversationData.conversations.map((conversation) => `<article class="admin-record"><strong>${escapeHtml(conversation.visitor_name || 'Cliente sem nome')}</strong> · ${escapeHtml(conversationStatusLabels[conversation.status] || conversation.status)}<p>${escapeHtml(formatServiceDate(conversation.updated_at))} · ${conversation.message_count} mensagens${conversation.visitor_contact ? ` · WhatsApp ${escapeHtml(conversation.visitor_contact)}` : ''}</p><p>${escapeHtml(conversation.last_message || '')}</p><button class="button secondary small" type="button" data-open-conversation="${escapeHtml(conversation.id)}">Abrir conversa</button></article>`).join('')
+        : '<p class="cart-empty">Nenhuma conversa registrada ainda.</p>';
+      conversationList.querySelectorAll('[data-open-conversation]').forEach((button) => button.addEventListener('click', () => openConversation(button.dataset.openConversation)));
+
+      const feedbackList = byId('feedback-list');
+      feedbackList.innerHTML = feedbackData.feedback.length
+        ? feedbackData.feedback.map((item) => `<article class="admin-record"><strong>${escapeHtml(item.visitor_name || 'Cliente anônimo')}</strong> · ${escapeHtml(customerTypeLabels[item.customer_type] || item.customer_type)} · ${item.rating}/5<p>${escapeHtml(formatServiceDate(item.created_at))} · ${escapeHtml(feedbackStatusLabels[item.status] || item.status)}</p><p>${escapeHtml(item.comment)}</p><button class="button secondary small" type="button" data-open-feedback="${escapeHtml(item.id)}">Acompanhar opinião</button></article>`).join('')
+        : '<p class="cart-empty">Nenhuma opinião recebida ainda.</p>';
+      feedbackList.querySelectorAll('[data-open-feedback]').forEach((button) => button.addEventListener('click', () => openFeedback(button.dataset.openFeedback)));
+    }
+
+    async function openConversation(id) {
+      try {
+        const result = await api(`/api/admin/conversation?id=${encodeURIComponent(id)}`);
+        activeConversationId = id;
+        const conversation = result.conversation;
+        byId('conversation-title').textContent = `${conversation.visitor_name || 'Cliente sem nome'} · ${formatServiceDate(conversation.created_at)}`;
+        const contact = byId('conversation-contact');
+        contact.replaceChildren();
+        if (conversation.visitor_contact) {
+          contact.append(document.createTextNode('WhatsApp informado: '));
+          const link = document.createElement('a');
+          link.href = `https://wa.me/${conversation.visitor_contact}`;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = 'Abrir conversa no WhatsApp';
+          contact.append(link);
+        } else {
+          contact.textContent = 'Nenhum contato para retorno foi informado.';
+        }
+        byId('conversation-messages').innerHTML = result.messages.map((message) => `<div class="conversation-message ${message.sender === 'assistant' ? 'assistant' : ''}"><strong>${message.sender === 'assistant' ? 'Gemini · Entre Afetos' : 'Cliente'} · ${escapeHtml(formatServiceDate(message.created_at))}</strong><br>${escapeHtml(message.body)}</div>`).join('');
+        byId('conversation-status').value = conversation.status;
+        byId('conversation-note').value = conversation.admin_note || '';
+        byId('conversation-detail').hidden = false;
+        byId('conversation-detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (error) { alert(error.message); }
+    }
+
+    async function openFeedback(id) {
+      try {
+        const data = await api('/api/admin/feedback');
+        const item = data.feedback.find((entry) => entry.id === id);
+        if (!item) throw new Error('Opinião não encontrada. Atualize a lista.');
+        activeFeedbackId = id;
+        byId('feedback-title').textContent = `${item.visitor_name || 'Cliente anônimo'} · ${customerTypeLabels[item.customer_type] || item.customer_type} · ${item.rating}/5 · ${formatServiceDate(item.created_at)}`;
+        byId('feedback-comment').textContent = item.comment;
+        byId('feedback-status').value = item.status;
+        byId('feedback-note').value = item.admin_note || '';
+        byId('feedback-detail').hidden = false;
+        byId('feedback-detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (error) { alert(error.message); }
+    }
+
+    byId('refresh-conversations').addEventListener('click', () => loadAdminInbox().catch((error) => alert(error.message)));
+    byId('refresh-feedback').addEventListener('click', () => loadAdminInbox().catch((error) => alert(error.message)));
+    byId('save-conversation').addEventListener('click', async () => {
+      try {
+        await api('/api/admin/conversation/update', { id: activeConversationId, status: byId('conversation-status').value, admin_note: byId('conversation-note').value });
+        byId('conversation-notice').textContent = 'Acompanhamento salvo.';
+        await loadAdminInbox();
+      } catch (error) { byId('conversation-notice').textContent = error.message; }
+    });
+    byId('save-feedback').addEventListener('click', async () => {
+      try {
+        await api('/api/admin/feedback/update', { id: activeFeedbackId, status: byId('feedback-status').value, admin_note: byId('feedback-note').value });
+        byId('feedback-notice').textContent = 'Acompanhamento salvo.';
+        await loadAdminInbox();
+      } catch (error) { byId('feedback-notice').textContent = error.message; }
+    });
+
+    async function loadProducts() {
+      try {
+        const catalog = await api('/api/catalog');
+        products = catalog.products.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+        window.catalogWhatsapp = catalog.whatsapp;
+        updateBrandLogo(catalog.logo || '');
+        renderProducts();
+        renderCart();
+      } catch (error) {
+        byId('products').innerHTML = '<div class="empty"><strong>Não consegui abrir o catálogo neste navegador.</strong>Use um navegador atualizado e abra o site pelo servidor local.</div>';
+      }
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>
